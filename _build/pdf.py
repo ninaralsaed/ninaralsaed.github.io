@@ -122,7 +122,7 @@ body { overflow: visible; }
 .opener .num { font-family: var(--serif); font-size: 26px; color: var(--blue); margin: 0 0 6px; }
 .opener .cs-hero { padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; align-items: start; }
 .opener .cs-hero > :not(.cover) { grid-column: 1; }
-.opener .cs-hero .cover { grid-column: 2; grid-row: 1 / span 4; align-self: center; aspect-ratio: 4 / 3; height: auto; border-radius: 18px; box-shadow: 0 18px 40px -18px rgba(77,14,18,.45); }
+.opener .cs-hero .cover { grid-column: 2; grid-row: 1 / span 4; align-self: center; aspect-ratio: 4 / 3; height: auto; border-radius: 18px; }
 .opener .cs-hero .cover img { object-fit: cover; }
 .opener .content { justify-content: center; }
 .opener h1 { font-size: 64px; }
@@ -141,7 +141,7 @@ body { overflow: visible; }
 .cv-name { font-size: 118px; line-height: .92; color: var(--ink); }
 .cv-line { font-family: var(--serif); font-size: 34px; line-height: 1.05; color: var(--blue); margin: 22px 0 0; }
 .cv-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; padding: 6mm; }
-.pc { aspect-ratio: 1; border-radius: 18px; background: var(--c); transform: rotate(var(--r)); box-shadow: 0 14px 30px -14px rgba(77,14,18,.45); overflow: hidden; display: flex; align-items: center; }
+.pc { aspect-ratio: 1; border-radius: 18px; background: var(--c); transform: rotate(var(--r)); overflow: hidden; display: flex; align-items: center; }
 .pc img { width: 100%; display: block; }
 .cv-bottom { display: flex; justify-content: space-between; align-items: end; gap: 12mm; border-top: 1px solid var(--line); padding-top: 12px; }
 .cv-list { list-style: none; margin: 0; padding: 0; display: flex; gap: 26px; font-size: 13px; white-space: nowrap; }
