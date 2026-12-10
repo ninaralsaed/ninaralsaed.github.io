@@ -53,7 +53,7 @@ contents = ''.join(f'<li><span>{i:02d}</span>{t}</li>' for i, (_, t) in enumerat
 
 sheets = [f'''
 <section class="sheet cover" data-label="Portfolio">
-  <div class="cv-top"><span>Portfolio</span><span>Interaction design student, IT:U Austria</span></div>
+  <div class="cv-top"><span>Portfolio</span><span>Designing Interactions, IT:U Austria</span></div>
   <div class="cv-main">
     <div>
       <h1 class="cv-name">Ninar<br>Alsaed</h1>

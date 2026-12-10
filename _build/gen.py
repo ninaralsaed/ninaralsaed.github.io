@@ -305,7 +305,7 @@ for i, p in enumerate(projects):
     page(p, order[i - 1], order[(i + 1) % len(order)])
 
 # about
-about = head('About – Ninar Alsaed', 'About page with a short biography of an interaction design student, a toolkit split into design and research skills and making and building skills, and education.', '', 'a') + '''
+about = head('About – Ninar Alsaed', 'About page with a short biography of a Designing Interactions student, a toolkit split into design and research skills and making and building skills, and education.', '', 'a') + '''
 <main class="band wrap">
   <div class="about">
     <div class="portrait"><img src="img/portrait.jpg" alt="Ninar Alsaed, smiling, arms crossed, in a floral blouse"></div>
