@@ -313,7 +313,7 @@ about = head('About – Ninar Alsaed', 'About page with a short biography of a D
       <h1>About me</h1>
       <div class="bio" style="margin-top:28px">
         <p>I'm drawn to the space where technology and design meet, and I like working on both sides of it.</p>
-        <p>I'm a student at IT:U Austria in the Interdisciplinary Computing programme, specialising in Designing Interactions. Through the university's sandbox approach to learning, I apply user research, usability testing, wireframing, prototyping and design systems inside a design thinking process, on real projects with interdisciplinary teams.</p>
+        <p>I study Interdisciplinary Computing, specialising in Designing Interactions. In my projects I apply user research, usability testing, wireframing, prototyping and design systems inside a design thinking process, on real projects with interdisciplinary teams.</p>
         <p>My specialisation is grounded in both quantitative and qualitative analysis, including ethnographic methods, so I'm as comfortable with a dataset as with a page of field notes.</p>
         <p>Before this, I spent a lot of time building interfaces in frontend development. That hands-on experience made UI and UX processes feel familiar early on, and it means I understand how ideas get made. What I enjoy most is the translation: turning what people need into something that can be built.</p>
       </div>
@@ -352,9 +352,6 @@ contact = head('Contact – Ninar Alsaed', 'Contact page with an email address, 
       <div class="way blue">
         <div><small>LinkedIn</small><a href="https://www.linkedin.com/in/ninar-alsaed" target="_blank" rel="noopener">in/ninar-alsaed</a></div>
         <span aria-hidden="true">↗</span>
-      </div>
-      <div class="way">
-        <div><small>Based at</small><span style="font-family:var(--serif);font-size:22px">IT:U Austria</span></div>
       </div>
     </div>
   </div>
