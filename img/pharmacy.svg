@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img"><title>A robotic arm handing a medicine box past a capsule, under a crescent moon</title><defs>
+<filter id="cut" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="5"/></filter>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="2" result="n"/><feColorMatrix in="n" values="0 0 0 0 .18  0 0 0 0 .03  0 0 0 0 .04  0 0 0 -1.6 .62" result="dark"/><feColorMatrix in="n" values="0 0 0 0 1  0 0 0 0 .98  0 0 0 0 .9  0 0 0 1.6 -.98" result="light"/><feComposite in="dark" in2="SourceGraphic" operator="in" result="d"/><feComposite in="light" in2="SourceGraphic" operator="in" result="l"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="d"/><feMergeNode in="l"/></feMerge></filter>
+</defs>
+<g filter="url(#grain)"><rect width="400" height="300" fill="#4d0e12"/><g filter="url(#cut)">
+<circle cx="318" cy="70" r="34" fill="#f5efc6"/><circle cx="334" cy="60" r="30" fill="#4d0e12"/>
+<circle cx="96" cy="58" r="3" fill="#f5efc6"/><circle cx="250" cy="40" r="2.5" fill="#f5efc6"/><circle cx="60" cy="120" r="2" fill="#f5efc6"/>
+<g transform="rotate(4 210 150)">
+  <rect x="140" y="84" width="150" height="132" rx="10" fill="#a5bcd6"/>
+  <path d="M140 117h150M140 150h150M140 183h150M177 84v132M215 84v132M252 84v132" stroke="#5f7fa8" stroke-width="3"/>
+</g>
+<g transform="rotate(-28 120 116)"><rect x="70" y="100" width="100" height="34" rx="17" fill="#f5efc6"/><path d="M120 100h33a17 17 0 0 1 0 34h-33z" fill="#e3a597"/></g>
+<rect x="56" y="246" width="88" height="22" rx="8" fill="#f5efc6"/>
+<rect x="88" y="168" width="24" height="86" rx="12" fill="#f5efc6" transform="rotate(14 100 250)"/>
+<rect x="108" y="156" width="104" height="24" rx="12" fill="#f5efc6" transform="rotate(-20 112 170)"/>
+<circle cx="112" cy="172" r="15" fill="#5f7fa8"/><circle cx="206" cy="136" r="12" fill="#5f7fa8"/>
+<path d="M214 140l22 6M212 130l20-10" stroke="#f5efc6" stroke-width="8" stroke-linecap="round"/>
+<rect x="238" y="118" width="46" height="36" rx="5" fill="#e3a597" transform="rotate(10 260 136)"/>
+<rect x="250" y="130" width="22" height="6" rx="3" fill="#f5efc6" transform="rotate(10 260 136)"/></g></g></svg>

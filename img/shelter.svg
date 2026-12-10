@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img"><title>Two small houses, a key and a heart, in paper-cut style</title><defs>
+<filter id="cut" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="5"/></filter>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="2" result="n"/><feColorMatrix in="n" values="0 0 0 0 .18  0 0 0 0 .03  0 0 0 0 .04  0 0 0 -1.6 .62" result="dark"/><feColorMatrix in="n" values="0 0 0 0 1  0 0 0 0 .98  0 0 0 0 .9  0 0 0 1.6 -.98" result="light"/><feComposite in="dark" in2="SourceGraphic" operator="in" result="d"/><feComposite in="light" in2="SourceGraphic" operator="in" result="l"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="d"/><feMergeNode in="l"/></feMerge></filter>
+</defs>
+<g filter="url(#grain)"><rect width="400" height="300" fill="#e3a597"/><g filter="url(#cut)">
+<path d="M-12 236c62-20 142-16 212-6s150 12 212-6v80H-12z" fill="#5f7fa8"/>
+<path d="M60 96c6-14 26-16 34-4 14-6 28 6 22 18H54c-4-6 0-12 6-14z" fill="#f5efc6"/>
+<g transform="rotate(-4 260 180)">
+  <path d="M222 120l52-40 52 40v120H222z" fill="#a5bcd6"/>
+  <rect x="242" y="134" width="22" height="22" rx="3" fill="#f5efc6"/><rect x="284" y="134" width="22" height="22" rx="3" fill="#f5efc6"/>
+</g>
+<g transform="rotate(3 170 170)">
+  <path d="M96 142l78-62 78 62v92H96z" fill="#f5efc6"/>
+  <path d="M84 148l90-74 90 74" fill="none" stroke="#4d0e12" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="118" y="160" width="28" height="28" rx="4" fill="#a5bcd6"/><rect x="202" y="160" width="28" height="28" rx="4" fill="#a5bcd6"/>
+  <path d="M132 160v28M118 174h28M216 160v28M202 174h28" stroke="#5f7fa8" stroke-width="3"/>
+  <path d="M158 234v-36a16 16 0 0 1 32 0v36z" fill="#4d0e12"/>
+</g>
+<g transform="rotate(-24 310 250)"><circle cx="276" cy="250" r="16" fill="none" stroke="#f5efc6" stroke-width="9"/><path d="M292 250h54M330 250v14M342 250v10" stroke="#f5efc6" stroke-width="9" stroke-linecap="round"/></g>
+<path d="M330 70c-8-12-26-4-18 10l18 16 18-16c8-14-10-22-18-10z" fill="#4d0e12"/></g></g></svg>

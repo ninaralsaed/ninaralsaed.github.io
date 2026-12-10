@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact – Ninar Alsaed</title>
+<meta name="claude:search" content="Contact page with an email address, a copy button and a LinkedIn link, on cream and powder blue panels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Yeseva+One&display=swap">
+<link rel="stylesheet" href="css/site.css?v=49b34a38">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">Ninar Alsaed</a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html">Work</a>
+    <a href="about.html">About</a>
+    <a href="contact.html" aria-current="page">Contact</a>
+  </nav>
+</div></header>
+
+<main class="band wrap">
+  <div class="contact">
+    <div>
+      <h1>Let's talk.</h1>
+      <p class="muted" style="margin-top:24px;font-size:19px">Whether it's a project, a research collaboration or a question about my work, I'd be glad to hear from you. Email is the quickest way to reach me.</p>
+    </div>
+    <div class="ways">
+      <div class="way">
+        <div><small>Email</small><a href="mailto:ninaralsayed03@gmail.com">ninaralsayed03@gmail.com</a></div>
+        <button class="btn" type="button" id="copy">Copy</button>
+      </div>
+      <div class="way blue">
+        <div><small>LinkedIn</small><a href="https://www.linkedin.com/in/ninar-alsaed" target="_blank" rel="noopener">in/ninar-alsaed</a></div>
+        <span aria-hidden="true">↗</span>
+      </div>
+      <div class="way">
+        <div><small>Based at</small><span style="font-family:var(--serif);font-size:22px">IT:U Austria</span></div>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+{
+  const b = document.getElementById('copy');
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('ninaralsayed03@gmail.com'); b.textContent = 'Copied'; }
+    catch (e) { b.textContent = 'Select and copy'; }
+    setTimeout(() => { b.textContent = 'Copy'; }, 2000);
+  });
+}
+</script>
+
+<footer class="foot"><div class="wrap">
+  <h2>Thanks for stopping by.</h2>
+  <div class="links">
+    <a href="mailto:ninaralsayed03@gmail.com">ninaralsayed03@gmail.com</a>
+    <a href="https://www.linkedin.com/in/ninar-alsaed" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="index.html">All work</a>
+  </div>
+  <div class="fine"><span>© 2026 Ninar Alsaed</span></div>
+</div></footer>
+</body>
+</html>
