@@ -44,7 +44,12 @@ p { margin: 0 0 1em; max-width: 66ch; }
 .nav a { text-decoration: none; padding: 10px 14px; border-radius: 999px; font-size: 15px; }
 .nav a:hover { background: var(--panel); }
 .nav a[aria-current=page] { background: var(--ink); color: var(--bg); }
-.nav a.lang { margin-left: 6px; border: 1px solid currentColor; padding: 9px 13px; font-size: 13px; letter-spacing: .06em; }
+.top .wrap > .nav { margin-left: auto; }
+.langs { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+.langs a { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 28px; border-radius: 999px; font-size: 13px; font-weight: 500; line-height: 1; text-decoration: none; color: var(--soft); }
+.langs a:hover { color: var(--ink); }
+.langs a[aria-current] { background: var(--blue); color: var(--ink); }
+@media (max-width: 600px) { .langs { order: 1; margin-left: auto; } .top .wrap > .nav { order: 2; width: 100%; margin-left: 0; justify-content: flex-end; } .langs a { width: 32px; height: 26px; } }
 
 /* home hero */
 

@@ -93,16 +93,22 @@ class Translate(HTMLParser):
 
 
 def add_switch(doc, page, lang):
-    """Insert the language link into the main nav and hreflang links into the head."""
+    """Insert the EN/DE toggle into the header and hreflang links into the head."""
     doc = re.sub(r'\s*<a class="lang"[^>]*>[^<]*</a>', '', doc)
+    doc = re.sub(r'\s*<div class="langs".*?</div>', '', doc, flags=re.S)
     doc = re.sub(r'\s*<link rel="alternate" hreflang[^>]*>', '', doc)
     depth = page.count('/')
     if lang == 'en':
-        href, code, name = '../' * depth + 'de/' + page, 'de', 'Deutsch'
+        en, de = page.rsplit('/', 1)[-1], '../' * depth + 'de/' + page
     else:
-        href, code, name = '../' * (depth + 1) + page, 'en', 'English'
-    link = f'\n    <a class="lang" href="{href}" hreflang="{code}" lang="{code}" aria-label="{name}">{code.upper()}</a>'
-    doc = re.sub(r'(<nav class="nav"[^>]*>.*?)(\n\s*</nav>)', lambda m: m.group(1) + link + m.group(2), doc, count=1, flags=re.S)
+        en, de = '../' * (depth + 1) + page, page.rsplit('/', 1)[-1]
+    def item(code, href, name):
+        on = ' aria-current="true"' if code == lang else ''
+        return f'<a href="{href}" hreflang="{code}" lang="{code}" aria-label="{name}"{on}>{code.upper()}</a>'
+    label = 'Sprache' if lang == 'de' else 'Language'
+    toggle = (f'\n  <div class="langs" role="group" aria-label="{label}">'
+              f'{item("en", en, "English")}{item("de", de, "Deutsch")}</div>')
+    doc = re.sub(r'(<nav class="nav"[^>]*>.*?</nav>)', lambda m: m.group(1) + toggle, doc, count=1, flags=re.S)
     path = '' if page == 'index.html' else page
     alts = (f'\n<link rel="alternate" hreflang="en" href="{SITE}{path}">'
             f'\n<link rel="alternate" hreflang="de" href="{SITE}de/{path}">')

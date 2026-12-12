@@ -323,5 +323,5 @@ DE = {
 KEEP = {
     'Ninar Alsaed', 'Safe Motion VR', 'ninaralsayed03@gmail.com', 'LinkedIn', 'Portfolio (PDF)', '© 2026 Ninar Alsaed',
     'IT:U Interdisciplinary Transformation University Austria', 'in/ninar-alsaed', 'Safe Motion VR – Ninar Alsaed',
-    'Deutsch', 'English', 'DE', 'EN', 'Pam, 34', 'Emilia, 23', 'Creed, 62', 'Phyllis, 68', 'Mikayla, 19', 'Grant, 20', 'Autodesk Fusion',
+    'Deutsch', 'English', 'DE', 'EN', 'Sprache', 'Language', 'Pam, 34', 'Emilia, 23', 'Creed, 62', 'Phyllis, 68', 'Mikayla, 19', 'Grant, 20', 'Autodesk Fusion',
 }
