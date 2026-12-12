@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safe Motion VR – Ninar Alsaed</title>
+<meta name="claude:search" content="Fallstudie zu einem VR-Trainer, einem Konzept für Sicherheitstraining in virtueller Realität für Beschäftigte im Einzelhandel, mit Fokus auf der eigenen UX-Arbeit: Forschungsansatz, Empathy Map, Personas, Ideenfindung, Storyboard und User Flow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Yeseva+One&display=swap">
+<link rel="stylesheet" href="../../css/site.css?v=10e19c3e">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../../img/icon-192.png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+
+<link rel="alternate" hreflang="en" href="https://ninaralsaed.github.io/projects/digital-twin.html">
+<link rel="alternate" hreflang="de" href="https://ninaralsaed.github.io/de/projects/digital-twin.html">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html">Ninar Alsaed</a>
+  <nav class="nav" aria-label="Hauptmenü">
+    <a href="../index.html" aria-current="page">Arbeiten</a>
+    <a href="../about.html">Über mich</a>
+    <a href="../contact.html">Kontakt</a>
+    <a class="lang" href="../../projects/digital-twin.html" hreflang="en" lang="en" aria-label="English">EN</a>
+  </nav>
+</div></header>
+
+<main>
+  <section class="cs-hero wrap">
+    <a class="back" href="../index.html#design-thinking">← Alle Arbeiten</a>
+    <h1>Safe Motion VR</h1>
+    <p class="lede">VR-Sicherheitstraining für Beschäftigte im Einzelhandel: Ein Avatar zeigt eine Bewegung vor, und ein digitaler Zwilling von Ihnen übt sie.</p>
+    <dl class="meta"><div><dt>Zeitraum</dt><dd>6 Wochen</dd></div><div><dt>Methoden</dt><dd>Interviews, Empathy Map, Personas, Storyboard, User Flow</dd></div></dl>
+    <div class="cover"><img src="../../img/twin.svg?v=2" alt="Ein VR-Headset neben einem Fenster, das eine Person und ihren gestrichelten digitalen Zwilling zeigt"></div>
+  </section>
+
+  <nav class="toc" aria-label="Prozessschritte"><div class="wrap"><a href="#overview">Überblick</a><a href="#empathise">Verstehen</a><a href="#define">Definieren</a><a href="#ideate">Ideenfindung</a><a href="#prototype">Prototyp</a><a href="#test">Test</a></div></nav>
+
+  <div class="wrap">
+    <section class="stage" id="overview">
+      <div>
+        <div class="track" aria-hidden="true"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+        <h2>Überblick</h2>
+        <p class="q">Was war das Problem?</p>
+        <p>Beschäftigte im Einzelhandel verrichten schwere, sich wiederholende Arbeit mit wenig Schulung. Unsere Antwort war ein VR-Trainer, der sichere Bewegungen durch Zeigen statt Erklären vermittelt.</p>
+      </div>
+      <div class="slots"><figure class="shot"><img src="../../img/twin-demo.jpg" alt="Der funktionierende Proof of Concept" loading="lazy"><figcaption><b>Der funktionierende Proof of Concept.</b> </figcaption></figure></div>
+    </section>
+    <section class="stage" id="empathise">
+      <div>
+        <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+        <h2>Verstehen</h2>
+        <p class="q">Wie bin ich an die Forschung herangegangen?</p>
+        <p>Ich habe mich für <strong>Ethik zuerst</strong> eingesetzt: Beschäftigte schützen, nicht überwachen. Unsere Interviews zeigten, dass Schmerzen für sie normal geworden waren und die Schulungen uneinheitlich waren.</p>
+      </div>
+      <div class="slots"><div class="emap" aria-label="Empathy Map einer beschäftigten Person im Einzelhandel">
+          <div class="who"><span>Beschäftigte im Einzelhandel</span></div>
+          <div class="cell q-think"><b>Denkt &amp; fühlt</b><p>„Ich komme mit meinen täglichen Aufgaben nicht hinterher. Ich wünschte, ich wäre besser darauf vorbereitet.“</p></div>
+          <div class="cell q-says"><b>Sagt &amp; tut</b><p>„Das ist körperlich erschöpfende Arbeit.“ „Diese Arbeit kann ich nicht ewig machen.“</p></div>
+          <div class="cell q-hear"><b>Hört</b><p>Missverständnisse durch Stress und Zeitmangel.</p></div>
+          <div class="cell q-see"><b>Sieht</b><p>Alarme, die zu schnellerem Arbeiten drängen, und „Belohnungen“ für die Schnellsten.</p></div>
+          <div class="cell pain"><b>Frust</b><p>Schmerzen während und nach der Arbeit. Uneinheitliche Schulungen.</p></div>
+          <div class="cell gain"><b>Gewinn</b><p>Ein sicherer, ergonomischer Arbeitsplatz. Faire Schulung für alle.</p></div>
+        </div>
+        <details class="more-art"><summary>Zum Interviewleitfaden</summary>
+          <ol class="guide">
+            <li>Können Sie mich durch einen ganzen Arbeitstag führen?</li>
+            <li>Erzählen Sie mir von dem Raum, in dem Sie arbeiten.</li>
+            <li>Welchen Teil Ihrer Arbeit machen Sie am häufigsten?</li>
+            <li>Haben Sie wiederkehrende körperliche Beschwerden?</li>
+            <li>Bekommen Sie Schulungen von Vorgesetzten oder Kolleg:innen? Wie oft?</li>
+            <li>Welche dieser möglichen Gefahren betreffen Sie? (schwere Lasten, wiederholte Bewegungen, ermüdende Haltungen, Lärm, Hitze, Kälte, Ausrutschen und Stürze …)</li>
+            <li>Gibt es eine Aufgabe, die stressiger oder komplizierter ist, als sie aussieht?</li>
+            <li>Gibt es ein Problem oder eine Verletzung, mit dem oder der Sie sich einfach „abgefunden“ haben?</li>
+            <li>Was halten Sie von Technologien wie VR oder Sensoren?</li>
+          </ol>
+        </details></div>
+    </section>
+    <section class="stage" id="define">
+      <div>
+        <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div>
+        <h2>Definieren</h2>
+        <p class="q">Für wen haben wir gestaltet?</p>
+        <p>Beide Personas zeigten auf dieselbe Lücke: <strong>Schulungen, die auf Worte angewiesen sind</strong>. Das bestätigte meine Idee von Anleitungen, die ohne Worte funktionieren.</p>
+      </div>
+      <div class="slots"><div class="personas">
+          <div class="persona"><div class="p-top"><b>Pam, 34</b><span>Verkäuferin im Einzelhandel</span></div><p>Neu in Österreich, arbeitet im Schichtdienst und zieht zwei Kinder groß.</p><p class="pp">Lernt noch Deutsch</p></div>
+          <div class="persona"><div class="p-top"><b>Emilia, 23</b><span>Studentin, Teilzeit im Fast Food</span></div><p>Arbeitet 20 Stunden pro Woche, um ihr Jusstudium zu finanzieren.</p><p class="pp">Liest in einem lauten Arbeitsumfeld von den Lippen ab</p></div>
+        </div></div>
+    </section>
+    <section class="stage" id="ideate">
+      <div>
+        <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></div>
+        <h2>Ideenfindung</h2>
+        <p class="q">Wohin haben die Ideen geführt?</p>
+        <p>Also habe ich eine zentrale Interaktion gestaltet, die ohne Worte auskommt: <strong>zusehen, dann nachmachen</strong>, während ein Zwilling Ihre Bewegung spiegelt. Außerdem habe ich das Storyboard gezeichnet.</p>
+      </div>
+      <div class="slots"><figure class="shot"><img src="../../img/twin-storyboard.jpg" alt="Storyboard, von mir" loading="lazy"><figcaption><b>Storyboard, von mir.</b> </figcaption></figure></div>
+    </section>
+    <section class="stage" id="prototype">
+      <div>
+        <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></div>
+        <h2>Prototyp</h2>
+        <p class="q">Wie habe ich das Erlebnis gestaltet?</p>
+        <p>Ich habe die UX-Prinzipien festgelegt: <strong>leicht zu erklären</strong>, motivierend und mit Tutorial am Anfang. Im User Flow kann man es so lange wiederholen, bis es klappt.</p>
+      </div>
+      <div class="slots"><figure class="shot"><img src="../../img/twin-workflow.jpg" alt="User Flow" loading="lazy"><figcaption><b>User Flow.</b> </figcaption></figure></div>
+    </section>
+    <section class="stage solo" id="test">
+      <div>
+        <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+        <h2>Test</h2>
+        <p class="q">Was hat der Test gezeigt?</p>
+        <p>Das Konzept hat im Headset funktioniert. Als Nächstes: ein Übungsmodus, mehr Umgebungen und Herzfrequenz-Warnungen.</p>
+      </div>
+      
+    </section>
+  </div>
+
+  <section class="band wrap">
+    <div class="next">
+      <a href="agentic-ai.html"><small>Zurück</small><strong>Agentische KI im Beruf</strong></a>
+      <a href="night-pharmacy.html"><small>Weiter</small><strong>Nachtapotheke</strong></a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <h2>Ein Projekt oder eine Frage? Lassen Sie uns sprechen.</h2>
+  <div class="links">
+    <a href="mailto:ninaralsayed03@gmail.com">ninaralsayed03@gmail.com</a>
+    <a href="https://www.linkedin.com/in/ninar-alsaed" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="../../Ninar-Alsaed-Portfolio-DE.pdf" download>Portfolio (PDF)</a>
+    <a href="../index.html">Alle Arbeiten</a>
+  </div>
+  <div class="fine"><span>© 2026 Ninar Alsaed</span></div>
+</div></footer>
+</body>
+</html>

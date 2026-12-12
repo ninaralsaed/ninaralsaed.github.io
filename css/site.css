@@ -44,6 +44,7 @@ p { margin: 0 0 1em; max-width: 66ch; }
 .nav a { text-decoration: none; padding: 10px 14px; border-radius: 999px; font-size: 15px; }
 .nav a:hover { background: var(--panel); }
 .nav a[aria-current=page] { background: var(--ink); color: var(--bg); }
+.nav a.lang { margin-left: 6px; border: 1px solid currentColor; padding: 9px 13px; font-size: 13px; letter-spacing: .06em; }
 
 /* home hero */
 

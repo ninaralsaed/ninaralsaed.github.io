@@ -1,23 +1,29 @@
 """Build a print version of the portfolio (_print.html) and render it to a PDF with Brave.
 
-Run from the site folder:  python3 _build/pdf.py
-Output: Ninar-Alsaed-Portfolio.pdf in the site folder.
+Run from the site folder:  python3 _build/pdf.py .        (English)
+                           python3 _build/pdf.py . de     (German, from de/ built by i18n.py)
+Output: Ninar-Alsaed-Portfolio.pdf / Ninar-Alsaed-Portfolio-DE.pdf in the site folder.
 """
 import os, re, subprocess, sys
 
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else '.')
-OUT = os.path.join(ROOT, 'Ninar-Alsaed-Portfolio.pdf')
+LANG = sys.argv[2] if len(sys.argv) > 2 else 'en'
+OUT = os.path.join(ROOT, 'Ninar-Alsaed-Portfolio-DE.pdf' if LANG == 'de' else 'Ninar-Alsaed-Portfolio.pdf')
+SRC = 'de/' if LANG == 'de' else ''
+T = {
+    'en': dict(titles=['Safe Motion VR', 'Night pharmacy', 'Shelter project', 'Agentic AI at work'],
+               line='Curious about people,<br>handy with tech.', about='About', contact='Contact',
+               talk="Let's talk.", cl="I'd love to hear about your team and the people you design for.", email='Email'),
+    'de': dict(titles=['Safe Motion VR', 'Nachtapotheke', 'Projekt Notunterkunft', 'Agentische KI im Beruf'],
+               line='Neugierig auf Menschen,<br>zu Hause in der Technik.', about='Über mich', contact='Kontakt',
+               talk='Lassen Sie uns sprechen.', cl='Ich freue mich, von Ihrem Team und den Menschen zu hören, für die Sie gestalten.', email='E-Mail'),
+}[LANG]
 BRAVE = '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser'
 SITE = 'ninaralsaed.github.io'
 EMAIL = 'ninaralsayed03@gmail.com'
 LINKEDIN = 'linkedin.com/in/ninar-alsaed'
 
-PROJECTS = [
-    ('digital-twin', 'Safe Motion VR'),
-    ('night-pharmacy', 'Night pharmacy'),
-    ('shelter', 'Shelter project'),
-    ('agentic-ai', 'Agentic AI at work'),
-]
+PROJECTS = list(zip(['digital-twin', 'night-pharmacy', 'shelter', 'agentic-ai'], T['titles']))
 
 
 def read(p):
@@ -25,7 +31,8 @@ def read(p):
 
 
 def clean(html):
-    html = html.replace('src="../', 'src="').replace('href="../', 'href="')
+    while 'src="../' in html or 'href="../' in html:
+        html = html.replace('src="../', 'src="').replace('href="../', 'href="')
     html = html.replace(' loading="lazy"', '')
     html = re.sub(r'<details class="more-art">.*?</details>', '', html, flags=re.S)
     html = re.sub(r'<a class="back"[^>]*>.*?</a>', '', html, flags=re.S)
@@ -33,13 +40,13 @@ def clean(html):
 
 
 def project_parts(slug):
-    h = clean(read(f'projects/{slug}.html'))
+    h = clean(read(f'{SRC}projects/{slug}.html'))
     hero = re.search(r'<section class="cs-hero wrap">(.*?)</section>', h, re.S).group(1)
     stages = re.findall(r'(<section class="stage[^"]*" id="[^"]+">.*?</section>)', h, re.S)
     return hero, stages
 
 
-about = clean(read('about.html'))
+about = clean(read(SRC + 'about.html'))
 about_inner = re.search(r'<div class="about">.*</div>\s*</main>', about, re.S).group(0)
 about_inner = about_inner[:about_inner.rindex('</main>')]
 
@@ -57,7 +64,7 @@ sheets = [f'''
   <div class="cv-main">
     <div>
       <h1 class="cv-name">Ninar<br>Alsaed</h1>
-      <p class="cv-line">Curious about people,<br>handy with tech.</p>
+      <p class="cv-line">{T['line']}</p>
     </div>
     <div class="cv-cards">{cards}</div>
   </div>
@@ -66,7 +73,7 @@ sheets = [f'''
     <div class="cv-contact"><span>{SITE}</span></div>
   </div>
 </section>
-<section class="sheet about-sheet" data-label="About"><div class="content">{about_inner}</div></section>
+<section class="sheet about-sheet" data-label="{T['about']}"><div class="content">{about_inner}</div></section>
 ''']
 
 pools = []
@@ -76,12 +83,12 @@ for i, (slug, title) in enumerate(PROJECTS, 1):
     sheets.append(f'<div class="pool" data-label="{title}">{"".join(stages)}</div>')
 
 sheets.append(f'''
-<section class="sheet closing" data-label="Contact">
+<section class="sheet closing" data-label="{T['contact']}">
   <div class="cl-wrap"><div class="cl-main">
-    <h1>Let's talk.</h1>
-    <p class="cl-line">I'd love to hear about your team and the people you design for.</p>
+    <h1>{T['talk']}</h1>
+    <p class="cl-line">{T['cl']}</p>
     <div class="cl-contact">
-      <p><span>Email</span>{EMAIL}</p>
+      <p><span>{T['email']}</span>{EMAIL}</p>
       <p><span>Portfolio</span>{SITE}</p>
       <p><span>LinkedIn</span>{LINKEDIN}</p>
     </div>
@@ -192,7 +199,7 @@ PAGINATE = '''
 '''
 
 doc = f'''<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Ninar Alsaed, Portfolio</title>
+<html lang="{LANG}"><head><meta charset="utf-8"><title>Ninar Alsaed, Portfolio</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Yeseva+One&display=swap">
 <link rel="stylesheet" href="css/site.css?v={css_v}">
 <style>{PRINT_CSS}</style></head>
