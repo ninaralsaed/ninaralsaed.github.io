@@ -1,3 +1,4 @@
+if (matchMedia('(hover: hover) and (pointer: fine)').matches)
 document.querySelectorAll('.tile').forEach(t => {
   let sx, sy, ox, oy, moved = false, z = 10;
   t.addEventListener('pointerdown', e => {

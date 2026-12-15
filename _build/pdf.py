@@ -146,7 +146,7 @@ body { overflow: visible; }
 .cv-top { display: flex; justify-content: space-between; font: 500 11px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--soft); border-bottom: 1px solid var(--line); padding-bottom: 10px; }
 .cv-main { flex: 1; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 10mm; }
 .cv-name { font-size: 118px; line-height: .92; color: var(--ink); }
-.cv-line { font-family: var(--serif); font-size: 34px; line-height: 1.05; color: var(--blue); margin: 22px 0 0; }
+.cv-line { font-family: var(--serif); font-size: 34px; line-height: 1.05; color: #5f7fa8; margin: 22px 0 0; }
 .cv-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; padding: 6mm; }
 .pc { aspect-ratio: 1; border-radius: 18px; background: var(--c); transform: rotate(var(--r)); overflow: hidden; display: flex; align-items: center; }
 .pc img { width: 100%; display: block; }

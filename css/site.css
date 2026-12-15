@@ -291,7 +291,7 @@ p { margin: 0 0 1em; max-width: 66ch; }
 .deck .tile.moved { transition: none; transition-delay: 0s; }
 .tile.dragging { cursor: grabbing; transition: none !important; z-index: 20; }
 .intro { margin: 22px 0 0; color: var(--soft); font-size: clamp(16px, 1.5vw, 19px); }
-.line { font-family: var(--serif); font-size: clamp(36px, 6vw, 84px); line-height: 1; margin: 0; color: var(--blue); -webkit-text-stroke: 0; animation: rise .8s .3s cubic-bezier(.2,.8,.2,1) both; }
+.line { font-family: var(--serif); font-size: clamp(36px, 6vw, 84px); line-height: 1; margin: 0; color: #5f7fa8; -webkit-text-stroke: 0; animation: rise .8s .3s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes rise { from { opacity: 0; transform: translateY(24px) } }
 @keyframes deal { from { opacity: 0; transform: translate(calc(var(--x) * var(--k)), calc(var(--y) + 90px)) rotate(0deg) scale(.92) } }
 @media (max-width: 700px) {
@@ -302,5 +302,28 @@ p { margin: 0 0 1em; max-width: 66ch; }
   .tile span { font-size: 12px; bottom: 9px; }
   .line { font-size: 30px; }
 }
-@media (prefers-reduced-motion: reduce) { .tile, .name, .intro { margin: 22px 0 0; color: var(--soft); font-size: clamp(16px, 1.5vw, 19px); }
-.line { animation: none; transition: none; } }
+@media (prefers-reduced-motion: reduce) { .tile, .name, .line { animation: none; transition: none; } }
+
+/* phones and tablets: a tidy 2x2 deck, tap to open (no dragging) */
+@media (max-width: 700px) {
+  .deck { height: 292px; margin: 24px 0 36px; }
+  .tile { width: 128px; margin: -64px 0 0 -64px; --k: 0; }
+  .tile:nth-child(1) { --mx: -68px; --my: -68px; } .tile:nth-child(2) { --mx: 68px; --my: -66px; }
+  .tile:nth-child(3) { --mx: -66px; --my: 70px; } .tile:nth-child(4) { --mx: 68px; --my: 68px; }
+  .deck .tile, .deck:has(.tile:focus-visible) .tile:not(.moved) { transform: translate(var(--mx), var(--my)) rotate(calc(var(--r) * .6)); }
+  .tile span { font-size: 13px; bottom: 10px; }
+}
+@media (hover: none) { .tile { touch-action: auto; cursor: pointer; } }
+
+/* project cards: method tags */
+.card .chips, .wide .chips { margin: 0 0 4px; }
+.card .chips li, .wide .chips li { color: var(--soft); }
+
+/* tap an artefact to see it full size */
+.zoomable { cursor: zoom-in; }
+.zoomable:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.zoom { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; overflow: visible; }
+.zoom::backdrop { background: rgba(77,14,18,.86); }
+.zoom img { display: block; max-width: 94vw; max-height: 84vh; object-fit: contain; margin: 0 auto; border-radius: 6px; background: var(--bg); }
+.zoom p { color: var(--cream); text-align: center; margin: 12px auto 0; font-size: 15px; max-width: 60ch; }
+.zoom-x { position: fixed; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 999px; border: 0; background: var(--cream); color: var(--maroon); font-size: 26px; line-height: 1; cursor: pointer; }

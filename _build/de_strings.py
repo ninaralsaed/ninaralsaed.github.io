@@ -316,6 +316,19 @@ DE = {
     'Bedroom.': 'Schlafzimmer.',
     'Bathroom': 'Badezimmer',
     'Bathroom.': 'Badezimmer.',
+
+    # homepage tags
+    'Personas': 'Personas',
+    'Storyboard': 'Storyboard',
+    'VR prototype': 'VR-Prototyp',
+    'Sketching': 'Skizzen',
+    'Robot prototype': 'Roboter-Prototyp',
+    'Moodboards': 'Moodboards',
+    '3D modelling': '3D-Modellierung',
+    '1:20 model': 'Modell 1:20',
+    'Literature review': 'Literaturrecherche',
+    'Thematic analysis': 'Thematische Analyse',
+    '9 participants': '9 Teilnehmende',
     'Next: a buddy alert, more room types, and a pilot in two Toronto shelters.': 'Als Nächstes: ein Buddy-Alarm, mehr Zimmertypen und ein Pilotversuch in zwei Unterkünften in Toronto.',
 }
 
