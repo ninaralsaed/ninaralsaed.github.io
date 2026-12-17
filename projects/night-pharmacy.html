@@ -36,12 +36,12 @@
     <div class="cover"><img src="../img/pharmacy.svg?v=2" alt="A robotic arm handing over a medicine box under a crescent moon"></div>
   </section>
 
-  <nav class="toc" aria-label="Process stages"><div class="wrap"><a href="#overview">Overview</a><a href="#empathise">Empathise</a><a href="#define">Define</a><a href="#ideate">Ideate</a><a href="#prototype">Prototype</a><a href="#test">Test</a></div></nav>
+  <nav class="toc" aria-label="Process stages"><div class="wrap"><a href="#overview">Overview</a><a href="#empathise">Empathise</a><a href="#define">Define</a><a href="#ideate">Ideate</a><a href="#prototype">Prototype</a><a href="#test">Test</a><a href="#screens">Concept</a></div></nav>
 
   <div class="wrap">
     <section class="stage" id="overview">
       <div>
-        <div class="track" aria-hidden="true"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+        <div class="track" aria-hidden="true"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
         <h2>Overview</h2>
         <p class="q">What was the problem?</p>
         <p>At night, one pharmacist often runs the whole pharmacy. Our answer was a robot at the pass-through window that hands out the medicine.</p>
@@ -50,7 +50,7 @@
     </section>
     <section class="stage" id="empathise">
       <div>
-        <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+        <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
         <h2>Empathise</h2>
         <p class="q">Who does a night pharmacy affect?</p>
         <p>I mapped the stakeholders, then the pharmacist's night. The problem wasn't any one task but the <strong>constant switching</strong>.</p>
@@ -74,7 +74,7 @@
     </section>
     <section class="stage" id="define">
       <div>
-        <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div>
+        <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
         <h2>Define</h2>
         <p class="q">Who were we designing for?</p>
         <p>I wrote a persona for each side of the window, and a problem statement framing the night shift as <strong>context-switching that leads to burnout</strong>.</p>
@@ -86,7 +86,7 @@
     </section>
     <section class="stage" id="ideate">
       <div>
-        <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></div>
+        <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div>
         <h2>Ideate</h2>
         <p class="q">What did the ideas lead to?</p>
         <p>Creed needed fewer tasks, so the robot takes over dispensing. Phyllis needed an easy handover, so the box comes straight to her through the window. I sketched how the boxes are stored and picked up.</p>
@@ -96,7 +96,7 @@
     </section>
     <section class="stage solo" id="prototype">
       <div>
-        <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></div>
+        <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></div>
         <h2>Prototype</h2>
         <p class="q">What did we build?</p>
         <p>We built a working version: the customer chooses a medicine, and the arm brings it to the window.</p>
@@ -105,12 +105,25 @@
     </section>
     <section class="stage solo" id="test">
       <div>
-        <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+        <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></div>
         <h2>Test</h2>
         <p class="q">What was missing?</p>
         <p>Next: an ordering screen for customers and a way to keep the pharmacist in the loop.</p>
       </div>
       
+    </section>
+    <section class="stage" id="screens">
+      <div>
+        <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+        <h2>Concept</h2>
+        <p class="q">What could the ordering screen look like?</p>
+        <p>A concept for that missing piece, built on the personas: <strong>one decision per screen</strong> and large touch targets for Phyllis, and a single approval step for Creed, so every order still passes through him. A button to talk to the pharmacist stays on every screen.</p><p><a href="../prototype/pharmacy/" target="_blank" rel="noopener">Try the clickable prototype</a></p>
+      </div>
+      <div class="slots"><ul class="chips flow"><li>Start</li><li>Prescription or not</li><li>Choose</li><li>Pay</li><li>Pharmacist check</li><li>Handover</li></ul>
+        <figure class="shot"><img src="../img/pharm-ui-type-en.png" alt="Prescription or not" loading="lazy"><figcaption><b>Prescription or not.</b> One question, two large buttons.</figcaption></figure>
+        <figure class="shot"><img src="../img/pharm-ui-rx-en.png" alt="Prescriptions ready" loading="lazy"><figcaption><b>Prescriptions ready.</b> Read from the e-card, so nothing needs typing.</figcaption></figure>
+        <figure class="shot"><img src="../img/pharm-ui-check-en.png" alt="Pharmacist check" loading="lazy"><figcaption><b>Pharmacist check.</b> Every order passes Creed once, in one step.</figcaption></figure>
+        <figure class="shot"><img src="../img/pharm-ui-ready-en.png" alt="Handover" loading="lazy"><figcaption><b>Handover.</b> The screen points to the window where the box arrives.</figcaption></figure></div>
     </section>
   </div>
 

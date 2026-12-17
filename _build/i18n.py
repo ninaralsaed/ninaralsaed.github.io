@@ -56,7 +56,9 @@ class Translate(HTMLParser):
             elif t == 'meta' and k == 'content' and d.get('name') in ('description', 'claude:search'):
                 nv = tr(v)
             elif k in ('href', 'src') and is_asset(v) and 'lang' not in (d.get('class') or ''):
-                nv = '../' + v.replace(PDF_EN, PDF_DE)
+                nv = '../' + v.replace(PDF_EN, PDF_DE).replace('-en.png', '-de.png')
+                if 'prototype/' in v:
+                    nv += '?lang=de'
             if nv != v:
                 changed = True
             new.append((k, nv))

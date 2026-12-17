@@ -317,6 +317,30 @@ DE = {
     'Bathroom': 'Badezimmer',
     'Bathroom.': 'Badezimmer.',
 
+    # night pharmacy: ordering screen concept
+    'Concept': 'Konzept',
+    'What could the ordering screen look like?': 'Wie könnte der Bestellbildschirm aussehen?',
+    'A concept for that missing piece, built on the personas:': 'Ein Konzept für dieses fehlende Teil, aufbauend auf den Personas:',
+    'one decision per screen': 'eine Entscheidung pro Bildschirm',
+    'and large touch targets for Phyllis, and a single approval step for Creed, so every order still passes through him. A button to talk to the pharmacist stays on every screen.':
+        'und große Schaltflächen für Phyllis, dazu ein einziger Freigabeschritt für Creed, damit jede Bestellung weiterhin über ihn läuft. Ein Knopf, um mit der Apotheke zu sprechen, ist auf jedem Bildschirm.',
+    'Try the clickable prototype': 'Klickbaren Prototyp ausprobieren',
+    'Start': 'Start',
+    'Prescription or not': 'Rezept oder nicht',
+    'Choose': 'Auswählen',
+    'Pay': 'Bezahlen',
+    'Pharmacist check': 'Prüfung durch die Apotheke',
+    'Handover': 'Übergabe',
+    'Handover.': 'Übergabe.',
+    'Pharmacist check.': 'Prüfung durch die Apotheke.',
+    'Prescription or not.': 'Rezept oder nicht.',
+    'Prescriptions ready.': 'Rezepte bereit.',
+    'One question, two large buttons.': 'Eine Frage, zwei große Schaltflächen.',
+    'Prescriptions ready': 'Rezepte bereit',
+    'Read from the e-card, so nothing needs typing.': 'Von der e-card gelesen, sodass nichts getippt werden muss.',
+    'Every order passes Creed once, in one step.': 'Jede Bestellung geht einmal über Creed, in einem Schritt.',
+    'The screen points to the window where the box arrives.': 'Der Bildschirm zeigt auf das Fenster, wo die Schachtel ankommt.',
+
     # homepage tags
     'Personas': 'Personas',
     'Storyboard': 'Storyboard',

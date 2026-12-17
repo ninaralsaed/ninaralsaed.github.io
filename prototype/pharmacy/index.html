@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night pharmacy ordering screen – clickable prototype</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/favicon-32.png">
+<style>
+/* Kiosk at the pass-through window: a 1024 x 768 touch screen, scaled to fit any browser. */
+:root {
+  --bg: #f7f5ef; --card: #ffffff; --ink: #1d2433; --soft: #5b6475; --line: #dcd8cc;
+  --go: #0f5e5a; --go-ink: #ffffff; --tint: #e3efe9; --red: #c8102e;
+  --t: 1;             /* text size: 1 = normal, 1.25 = large */
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #2a2f3a; font-family: 'DM Sans', system-ui, sans-serif; color: var(--ink); }
+body { overflow: hidden; }
+.kiosk { width: 1024px; height: 768px; background: var(--bg); border-radius: 18px; overflow: hidden; position: absolute; left: 50%; top: 50%; display: flex; flex-direction: column; transform-origin: center; }
+.bar { height: 88px; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; border-bottom: 2px solid var(--line); background: var(--card); flex: none; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 22px; }
+.brand i { width: 40px; height: 40px; border-radius: 8px; background: var(--red); color: #fff; font-style: normal; display: grid; place-items: center; font-size: 26px; font-weight: 700; }
+.tools { display: flex; gap: 12px; align-items: center; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+.chip { height: 60px; min-width: 60px; padding: 0 20px; border-radius: 14px; border: 2px solid var(--line); background: var(--card); font-size: calc(19px * var(--t)); font-weight: 500; display: inline-flex; align-items: center; gap: 10px; }
+.chip[aria-pressed="true"] { border-color: var(--ink); }
+.chip.help { background: var(--tint); border-color: var(--go); color: var(--go); font-weight: 700; }
+.main { flex: 1; padding: 36px 48px 28px; display: flex; flex-direction: column; min-height: 0; }
+.step { font-size: calc(17px * var(--t)); color: var(--soft); margin: 0 0 8px; font-weight: 500; }
+h1 { font-size: calc(40px * var(--t)); line-height: 1.12; margin: 0 0 10px; letter-spacing: -.01em; }
+.sub { font-size: calc(21px * var(--t)); color: var(--soft); margin: 0 0 28px; line-height: 1.35; }
+.grid { display: grid; gap: 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.big { min-height: 150px; border-radius: 20px; background: var(--card); border: 3px solid var(--line); text-align: left; padding: 24px 28px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+.big b { font-size: calc(28px * var(--t)); line-height: 1.15; }
+.big span { font-size: calc(18px * var(--t)); color: var(--soft); line-height: 1.3; }
+.big:active, .row:active { border-color: var(--go); background: var(--tint); }
+.foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 20px; }
+.back { height: 76px; padding: 0 30px; border-radius: 16px; border: 3px solid var(--line); background: var(--card); font-size: calc(22px * var(--t)); font-weight: 700; }
+.primary { height: 84px; padding: 0 44px; border-radius: 16px; background: var(--go); color: var(--go-ink); font-size: calc(24px * var(--t)); font-weight: 700; }
+.primary[disabled] { background: #b9c4c1; }
+.list { display: grid; gap: 14px; }
+.row { min-height: 96px; border-radius: 18px; background: var(--card); border: 3px solid var(--line); display: flex; align-items: center; gap: 22px; padding: 0 26px; text-align: left; width: 100%; }
+.row .box { width: 44px; height: 44px; border-radius: 10px; border: 3px solid var(--soft); flex: none; display: grid; place-items: center; font-size: 30px; color: #fff; font-weight: 700; }
+.row[aria-checked="true"] { border-color: var(--go); background: var(--tint); }
+.row[aria-checked="true"] .box { background: var(--go); border-color: var(--go); }
+.row .txt { flex: 1; } .row b { display: block; font-size: calc(24px * var(--t)); } .row small { font-size: calc(17px * var(--t)); color: var(--soft); }
+.row .price { font-size: calc(22px * var(--t)); font-weight: 700; }
+.split { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; flex: 1; }
+.art { background: var(--card); border-radius: 24px; border: 2px solid var(--line); height: 100%; max-height: 420px; display: grid; place-items: center; }
+.total { display: flex; justify-content: space-between; font-size: calc(26px * var(--t)); font-weight: 700; padding: 18px 26px; border-top: 2px solid var(--line); margin-top: 6px; }
+.note { background: var(--tint); border-radius: 16px; padding: 16px 22px; font-size: calc(18px * var(--t)); line-height: 1.35; display: flex; gap: 14px; align-items: flex-start; }
+.welcome { text-align: center; justify-content: center; align-items: center; }
+.welcome h1 { font-size: calc(54px * var(--t)); }
+.welcome .primary { height: 100px; padding: 0 70px; font-size: calc(30px * var(--t)); margin-top: 18px; }
+.langs { display: flex; gap: 12px; justify-content: center; margin-top: 34px; }
+.pulse { animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .45 } }
+.progress { height: 14px; border-radius: 99px; background: var(--line); overflow: hidden; margin: 26px 0 10px; }
+.progress i { display: block; height: 100%; width: 35%; background: var(--go); border-radius: 99px; transition: width 1s ease; }
+.sheet { position: absolute; inset: 0; background: rgba(29,36,51,.55); display: none; place-items: center; }
+.sheet.open { display: grid; }
+.sheet > div { width: 640px; background: var(--card); border-radius: 24px; padding: 36px 40px; text-align: center; }
+.sheet h2 { font-size: calc(32px * var(--t)); margin: 10px 0 8px; }
+.sheet p { font-size: calc(20px * var(--t)); color: var(--soft); margin: 0 0 24px; }
+.hint { position: fixed; left: 0; right: 0; bottom: 10px; margin: 0; text-align: center; color: #c9ced8; font-size: 13px; }
+.shot .hint { display: none; }
+.shot .pulse { animation: none; }
+.mini { margin-top: 22px; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 6px 22px; }
+.mini div { display: flex; justify-content: space-between; padding: 14px 0; font-size: calc(20px * var(--t)); }
+.mini div + div { border-top: 1px solid var(--line); }
+.mini small { color: var(--soft); font-size: calc(17px * var(--t)); }
+</style>
+</head>
+<body>
+<div class="kiosk" id="kiosk">
+  <header class="bar">
+    <div class="brand"><i>A</i><span data-t="pharmacy"></span></div>
+    <div class="tools">
+      <button class="chip" id="size" aria-pressed="false"><span style="font-size:16px">A</span><span style="font-size:24px">A</span> <span data-t="bigText"></span></button>
+      <button class="chip help" id="help">&#9742; <span data-t="talk"></span></button>
+    </div>
+  </header>
+  <main class="main" id="screen"></main>
+  <div class="sheet" id="sheet"><div>
+    <div style="font-size:54px">&#9742;</div>
+    <h2 data-t="callTitle"></h2>
+    <p data-t="callBody"></p>
+    <button class="back" id="hang" data-t="callEnd"></button>
+  </div></div>
+</div>
+<p class="hint" id="hint"></p>
+
+<script>
+const T = {
+  en: {
+    pharmacy: 'Night pharmacy', bigText: 'Larger text', talk: 'Talk to the pharmacist', back: '← Back', next: 'Continue',
+    callTitle: 'Calling the pharmacist…', callBody: 'Creed will answer in a moment. You can talk through the speaker by the window.', callEnd: 'End call',
+    hi: 'Good evening.', hiSub: 'Order your medicine here. We hand it to you through the window.', start: 'Start order',
+    s1: 'Step 1 of 4', typeQ: 'Do you have a prescription?', typeSub: 'Choose one. You can go back at any time.',
+    rx: 'Yes, from my doctor', rxSub: 'Your e-prescription is on your e-card.', otc: 'No, I need something else', otcSub: 'Pain, cold, stomach or allergy.',
+    s2: 'Step 2 of 4', cardQ: 'Insert your e-card', cardSub: 'Put your health insurance card into the slot below the screen, chip first.', cardDemo: 'Simulate inserting the card',
+    rxQ: 'Your prescriptions', rxListSub: 'Tap a medicine to choose it. All are chosen already.',
+    catQ: 'What do you need?', catSub: 'Choose a topic.', pain: 'Pain & fever', cold: 'Cold & cough', stomach: 'Stomach', allergy: 'Allergy',
+    pickQ: 'Choose a product', pickSub: 'The pharmacist checks every order before it is handed out.',
+    s3: 'Step 3 of 4', revQ: 'Check your order', revSub: 'Is this right?', total: 'To pay', pay: 'Pay by card', fee: 'Prescription fee',
+    payQ: 'Hold your bank card to the reader', paySub: 'The reader is to the right of the screen. You can also use your phone.', payDemo: 'Simulate paying',
+    s4: 'Step 4 of 4', checkQ: 'The pharmacist is checking your order', checkSub: 'This usually takes under a minute. You don\'t need to do anything.',
+    checkNote: 'Creed checks that your medicines are safe to take together.',
+    readyQ: 'Your medicine is coming to the window', readySub: 'The window below the screen opens when your box arrives.', readyTake: 'Take your box. The window closes by itself.',
+    doneQ: 'Get well soon.', doneSub: 'Your receipt is in the box. This screen resets in a moment.', newOrder: 'New order',
+    hint: 'Clickable prototype. Kiosk screen at the night pharmacy window (1024 × 768). Not a real pharmacy.',
+    items: { ram: ['Ramipril 5 mg', '30 tablets'], met: ['Metformin 500 mg', '60 tablets'], par: ['Paracetamol 500 mg', '10 tablets'], ibu: ['Ibuprofen 400 mg', '20 tablets'], loz: ['Throat lozenges', '24 pieces'], spr: ['Nasal spray', '10 ml'], ant: ['Antacid tablets', '20 tablets'], cet: ['Cetirizine 10 mg', '7 tablets'] },
+  },
+  de: {
+    pharmacy: 'Nachtapotheke', bigText: 'Größere Schrift', talk: 'Mit der Apotheke sprechen', back: '← Zurück', next: 'Weiter',
+    callTitle: 'Die Apotheke wird angerufen …', callBody: 'Creed meldet sich gleich. Sie können über den Lautsprecher beim Fenster sprechen.', callEnd: 'Anruf beenden',
+    hi: 'Guten Abend.', hiSub: 'Bestellen Sie hier Ihre Medikamente. Wir reichen sie Ihnen durch das Fenster.', start: 'Bestellung starten',
+    s1: 'Schritt 1 von 4', typeQ: 'Haben Sie ein Rezept?', typeSub: 'Wählen Sie eine Option. Sie können jederzeit zurück.',
+    rx: 'Ja, von meiner Ärztin oder meinem Arzt', rxSub: 'Ihr E-Rezept ist auf Ihrer e-card.', otc: 'Nein, ich brauche etwas anderes', otcSub: 'Schmerzen, Erkältung, Magen oder Allergie.',
+    s2: 'Schritt 2 von 4', cardQ: 'Stecken Sie Ihre e-card ein', cardSub: 'Schieben Sie die Karte mit dem Chip voran in den Schlitz unter dem Bildschirm.', cardDemo: 'Karte einstecken (Simulation)',
+    rxQ: 'Ihre Rezepte', rxListSub: 'Tippen Sie auf ein Medikament, um es zu wählen. Alle sind bereits gewählt.',
+    catQ: 'Was brauchen Sie?', catSub: 'Wählen Sie ein Thema.', pain: 'Schmerzen & Fieber', cold: 'Erkältung & Husten', stomach: 'Magen', allergy: 'Allergie',
+    pickQ: 'Wählen Sie ein Produkt', pickSub: 'Jede Bestellung wird vor der Ausgabe von der Apotheke geprüft.',
+    s3: 'Schritt 3 von 4', revQ: 'Bestellung prüfen', revSub: 'Stimmt alles?', total: 'Zu zahlen', pay: 'Mit Karte zahlen', fee: 'Rezeptgebühr',
+    payQ: 'Halten Sie Ihre Bankkarte an das Lesegerät', paySub: 'Das Lesegerät ist rechts neben dem Bildschirm. Sie können auch mit dem Handy zahlen.', payDemo: 'Zahlung (Simulation)',
+    s4: 'Schritt 4 von 4', checkQ: 'Die Apotheke prüft Ihre Bestellung', checkSub: 'Das dauert meist unter einer Minute. Sie müssen nichts tun.',
+    checkNote: 'Creed prüft, ob Ihre Medikamente zusammen sicher sind.',
+    readyQ: 'Ihr Medikament kommt zum Fenster', readySub: 'Das Fenster unter dem Bildschirm öffnet sich, wenn Ihre Schachtel da ist.', readyTake: 'Nehmen Sie Ihre Schachtel. Das Fenster schließt sich von selbst.',
+    doneQ: 'Gute Besserung.', doneSub: 'Ihre Rechnung liegt in der Schachtel. Der Bildschirm startet gleich neu.', newOrder: 'Neue Bestellung',
+    hint: 'Klickbarer Prototyp. Bildschirm am Fenster der Nachtapotheke (1024 × 768). Keine echte Apotheke.',
+    items: { ram: ['Ramipril 5 mg', '30 Tabletten'], met: ['Metformin 500 mg', '60 Tabletten'], par: ['Paracetamol 500 mg', '10 Tabletten'], ibu: ['Ibuprofen 400 mg', '20 Tabletten'], loz: ['Halstabletten', '24 Stück'], spr: ['Nasenspray', '10 ml'], ant: ['Tabletten gegen Sodbrennen', '20 Tabletten'], cet: ['Cetirizin 10 mg', '7 Tabletten'] },
+  },
+};
+const PRICE = { ram: 7.55, met: 7.55, par: 3.20, ibu: 5.90, loz: 6.40, spr: 5.50, ant: 6.10, cet: 4.80 };
+const CATS = { pain: ['par', 'ibu'], cold: ['loz', 'spr'], stomach: ['ant'], allergy: ['cet'] };
+
+const q = new URLSearchParams(location.search);
+let lang = q.get('lang') === 'de' ? 'de' : 'en';
+const S = { screen: q.get('s') || 'welcome', kind: null, cat: null, picked: new Set() };
+if (q.get('big') === '1') document.documentElement.style.setProperty('--t', 1.25), document.getElementById('size').setAttribute('aria-pressed', 'true');
+const t = k => T[lang][k];
+const eur = n => (lang === 'de' ? '€ ' + n.toFixed(2).replace('.', ',') : '€' + n.toFixed(2));
+const scr = document.getElementById('screen');
+
+// demo states for screenshots: ?s=rx etc. fill in sensible choices
+if (['rx', 'review', 'pay', 'check', 'ready'].includes(S.screen)) { S.kind = 'rx'; S.picked = new Set(['ram', 'met']); }
+if (S.screen === 'pick') { S.kind = 'otc'; S.cat = 'pain'; S.picked = new Set(['par']); }
+
+function go(s) { S.screen = s; render(); }
+function foot(backTo, nextLabel, nextFn, disabled) {
+  return `<div class="foot">${backTo ? `<button class="back" data-go="${backTo}">${t('back')}</button>` : '<span></span>'}${nextLabel ? `<button class="primary" id="next" ${disabled ? 'disabled' : ''}>${nextLabel}</button>` : ''}</div>`;
+}
+function rows(keys, priced) {
+  return `<div class="list" role="group">${keys.map(k => `<button class="row" role="checkbox" aria-checked="${S.picked.has(k)}" data-k="${k}"><span class="box">${S.picked.has(k) ? '✓' : ''}</span><span class="txt"><b>${T[lang].items[k][0]}</b><small>${T[lang].items[k][1]}</small></span>${priced ? `<span class="price">${eur(PRICE[k])}</span>` : ''}</button>`).join('')}</div>`;
+}
+const ART = {
+  card: `<svg width="300" height="240" viewBox="0 0 300 240" aria-hidden="true"><rect x="40" y="150" width="220" height="26" rx="8" fill="#1d2433"/><rect x="95" y="30" width="110" height="150" rx="12" fill="#0f5e5a" class="pulse"/><rect x="112" y="48" width="34" height="26" rx="5" fill="#e9c46a"/><path d="M150 196v30m-14-14 14 14 14-14" stroke="#0f5e5a" stroke-width="6" fill="none" stroke-linecap="round"/></svg>`,
+  pay: `<svg width="300" height="240" viewBox="0 0 300 240" aria-hidden="true"><rect x="170" y="40" width="90" height="160" rx="14" fill="#1d2433"/><rect x="185" y="60" width="60" height="40" rx="6" fill="#3a4357"/><path d="M200 140a22 22 0 0 1 30 0m-38-10a34 34 0 0 1 46 0" stroke="#e3efe9" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="40" y="90" width="120" height="78" rx="10" fill="#0f5e5a" class="pulse"/><rect x="56" y="108" width="26" height="20" rx="4" fill="#e9c46a"/></svg>`,
+  window: `<svg width="320" height="260" viewBox="0 0 320 260" aria-hidden="true"><rect x="30" y="30" width="260" height="150" rx="14" fill="#dcd8cc"/><rect x="60" y="60" width="200" height="100" rx="8" fill="#1d2433"/><rect x="120" y="96" width="80" height="54" rx="6" fill="#e9c46a" class="pulse"/><path d="M160 200v40m-18-18 18 18 18-18" stroke="#0f5e5a" stroke-width="7" fill="none" stroke-linecap="round"/></svg>`,
+};
+
+function render() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
+  document.getElementById('hint').textContent = t('hint');
+  const s = S.screen; let h = '';
+  scr.className = 'main' + (s === 'welcome' || s === 'done' ? ' welcome' : '');
+  if (s === 'welcome') {
+    h = `<h1>${t('hi')}</h1><p class="sub">${t('hiSub')}</p><button class="primary" data-go="type">${t('start')}</button>
+      <div class="langs"><button class="chip" aria-pressed="${lang === 'de'}" data-lang="de">Deutsch</button><button class="chip" aria-pressed="${lang === 'en'}" data-lang="en">English</button></div>`;
+  } else if (s === 'type') {
+    h = `<p class="step">${t('s1')}</p><h1>${t('typeQ')}</h1><p class="sub">${t('typeSub')}</p>
+      <div class="grid"><button class="big" data-kind="rx"><b>${t('rx')}</b><span>${t('rxSub')}</span></button><button class="big" data-kind="otc"><b>${t('otc')}</b><span>${t('otcSub')}</span></button></div>` + foot('welcome');
+  } else if (s === 'card') {
+    h = `<p class="step">${t('s2')}</p><div class="split"><div><h1>${t('cardQ')}</h1><p class="sub">${t('cardSub')}</p><button class="back" data-go="rx">${t('cardDemo')}</button></div><div class="art">${ART.card}</div></div>` + foot('type');
+  } else if (s === 'rx') {
+    h = `<p class="step">${t('s2')}</p><h1>${t('rxQ')}</h1><p class="sub">${t('rxListSub')}</p>${rows(['ram', 'met'])}` + foot('card', t('next'), () => go('review'), !S.picked.size);
+  } else if (s === 'cat') {
+    h = `<p class="step">${t('s2')}</p><h1>${t('catQ')}</h1><p class="sub">${t('catSub')}</p>
+      <div class="grid">${Object.keys(CATS).map(c => `<button class="big" style="min-height:120px" data-cat="${c}"><b>${t(c)}</b></button>`).join('')}</div>` + foot('type');
+  } else if (s === 'pick') {
+    h = `<p class="step">${t('s2')}</p><h1>${t('pickQ')}</h1><p class="sub">${t('pickSub')}</p>${rows(CATS[S.cat], true)}` + foot('cat', t('next'), () => go('review'), !S.picked.size);
+  } else if (s === 'review') {
+    const keys = [...S.picked], sum = keys.reduce((a, k) => a + PRICE[k], 0);
+    h = `<p class="step">${t('s3')}</p><h1>${t('revQ')}</h1><p class="sub">${t('revSub')}</p>
+      <div class="list" style="background:var(--card);border:3px solid var(--line);border-radius:18px;padding:8px 0;gap:0">${keys.map(k => `<div class="row" style="border:0;min-height:76px"><span class="txt"><b>${T[lang].items[k][0]}</b><small>${S.kind === 'rx' ? t('fee') : T[lang].items[k][1]}</small></span><span class="price">${eur(PRICE[k])}</span></div>`).join('')}
+      <div class="total"><span>${t('total')}</span><span>${eur(sum)}</span></div></div>` + foot(S.kind === 'rx' ? 'rx' : 'pick', t('pay'), () => go('pay'));
+  } else if (s === 'pay') {
+    h = `<p class="step">${t('s3')}</p><div class="split"><div><h1>${t('payQ')}</h1><p class="sub">${t('paySub')}</p><button class="back" data-go="check">${t('payDemo')}</button></div><div class="art">${ART.pay}</div></div>` + foot('review');
+  } else if (s === 'check') {
+    h = `<p class="step">${t('s4')}</p><h1>${t('checkQ')}</h1><p class="sub">${t('checkSub')}</p><div class="progress"><i id="bar"></i></div>
+      <div class="note" style="margin-top:22px"><span style="font-size:28px">&#9877;</span><span>${t('checkNote')}</span></div>
+      <div class="mini">${[...S.picked].map(k => `<div><b>${T[lang].items[k][0]}</b><small>${T[lang].items[k][1]}</small></div>`).join('')}</div>` + foot();
+    if (!q.get('s')) setTimeout(() => { const b = document.getElementById('bar'); if (b) b.style.width = '100%'; }, 50), setTimeout(() => S.screen === 'check' && go('ready'), 2600);
+  } else if (s === 'ready') {
+    h = `<p class="step">${t('s4')}</p><div class="split"><div><h1>${t('readyQ')}</h1><p class="sub">${t('readySub')}</p><div class="note">${t('readyTake')}</div></div><div class="art">${ART.window}</div></div>`;
+    if (!q.get('s')) setTimeout(() => S.screen === 'ready' && go('done'), 4000);
+  } else if (s === 'done') {
+    h = `<h1>${t('doneQ')}</h1><p class="sub">${t('doneSub')}</p><button class="back" data-go="welcome">${t('newOrder')}</button>`;
+  }
+  scr.innerHTML = h;
+  const nx = document.getElementById('next');
+  if (nx) nx.onclick = { rx: () => go('review'), pick: () => go('review'), review: () => go('pay') }[s];
+}
+
+scr.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.go) { if (b.dataset.go === 'welcome') S.picked.clear(); go(b.dataset.go); }
+  else if (b.dataset.lang) { lang = b.dataset.lang; render(); }
+  else if (b.dataset.kind) { S.kind = b.dataset.kind; S.picked = new Set(S.kind === 'rx' ? ['ram', 'met'] : []); go(S.kind === 'rx' ? 'card' : 'cat'); }
+  else if (b.dataset.cat) { S.cat = b.dataset.cat; S.picked = new Set(); go('pick'); }
+  else if (b.dataset.k) { const k = b.dataset.k; S.picked.has(k) ? S.picked.delete(k) : S.picked.add(k); render(); }
+});
+document.getElementById('size').onclick = e => {
+  const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+  e.currentTarget.setAttribute('aria-pressed', on);
+  document.documentElement.style.setProperty('--t', on ? 1.25 : 1); render();
+};
+document.getElementById('help').onclick = () => document.getElementById('sheet').classList.add('open');
+document.getElementById('hang').onclick = () => document.getElementById('sheet').classList.remove('open');
+if (q.get('call') === '1') document.getElementById('sheet').classList.add('open');
+
+if (q.get('shot')) { document.body.classList.add('shot'); const k = document.getElementById('kiosk'); k.style.cssText = 'left:0;top:0;border-radius:0'; }
+function fit() { if (q.get('shot')) return; const k = Math.min(innerWidth / 1060, (innerHeight - 40) / 800, 1); document.getElementById('kiosk').style.transform = `translate(-50%, -50%) scale(${k})`; }
+addEventListener('resize', fit); fit(); render();
+</script>
+</body>
+</html>
