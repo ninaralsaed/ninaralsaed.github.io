@@ -40,10 +40,13 @@ p { margin: 0 0 1em; max-width: 66ch; }
 .top { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 10; }
 .top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; min-height: 68px; padding-block: 10px; }
 .brand { font-family: var(--serif); font-size: 22px; font-weight: 400; text-decoration: none; }
-.nav { display: flex; gap: 4px; flex-wrap: wrap; }
-.nav a { text-decoration: none; padding: 10px 14px; border-radius: 999px; font-size: 15px; }
-.nav a:hover { background: var(--panel); }
-.nav a[aria-current=page] { background: var(--ink); color: var(--bg); }
+.nav { display: flex; gap: 26px; flex-wrap: wrap; }
+.nav a { position: relative; text-decoration: none; padding: 10px 0; font-size: 15px; }
+.nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 2px; border-radius: 2px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .35s cubic-bezier(.22,1,.36,1); }
+.nav a:hover::after, .nav a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+.nav a[aria-current=page]::after { transform: scaleX(1); }
+.nav:hover a[aria-current=page]:not(:hover)::after { transform: scaleX(.3); transform-origin: left; }
+@media (prefers-reduced-motion: reduce) { .nav a::after { transition: none; } }
 .top .wrap > .nav { margin-left: auto; }
 .langs { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
 .langs a { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 28px; border-radius: 999px; font-size: 13px; font-weight: 500; line-height: 1; text-decoration: none; color: var(--soft); }
