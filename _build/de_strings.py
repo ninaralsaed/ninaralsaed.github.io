@@ -6,6 +6,7 @@ DE = {
     # navigation and shared
     'Main': 'Hauptmenü',
     'Work': 'Arbeiten',
+    'Home': 'Start',
     'About': 'Über mich',
     'Contact': 'Kontakt',
     'Introduction': 'Einleitung',
@@ -22,8 +23,8 @@ DE = {
     'Methods': 'Methoden',
 
     # home
-    'Personal portfolio of Ninar Alsaed, a Designing Interactions student. The home page lists three design-thinking projects and one exploratory research study, with flat illustrations in cream, maroon and powder blue. Similar to a UX or product design portfolio site.':
-        'Persönliches Portfolio von Ninar Alsaed (Studium mit Schwerpunkt Designing Interactions). Die Startseite zeigt drei Design-Thinking-Projekte und eine explorative Forschungsstudie, mit flachen Illustrationen in Creme, Bordeaux und Puderblau. Vergleichbar mit einer UX- oder Produktdesign-Portfolioseite.',
+    'Personal portfolio of Ninar Alsaed, a Designing Interactions student. The home page lists three design-thinking projects and one exploratory research study, with flat illustrations on a pale rose and maroon palette. Similar to a UX or product design portfolio site.':
+        'Persönliches Portfolio von Ninar Alsaed (Studium mit Schwerpunkt Designing Interactions). Die Startseite zeigt drei Design-Thinking-Projekte und eine explorative Forschungsstudie, mit flachen Illustrationen auf einer hellrosa und bordeauxroten Palette. Vergleichbar mit einer UX- oder Produktdesign-Portfolioseite.',
     'Portfolio of Ninar Alsaed: technology and interaction design, with process-led design-thinking projects and research.':
         'Portfolio von Ninar Alsaed: Technologie und Interaction Design, mit prozessorientierten Design-Thinking-Projekten und Forschung.',
     'VR trainer': 'VR-Trainer',
@@ -83,8 +84,8 @@ DE = {
 
     # contact
     'Contact – Ninar Alsaed': 'Kontakt – Ninar Alsaed',
-    'Contact page with an email address, a copy button and a LinkedIn link, on cream and powder blue panels.':
-        'Kontaktseite mit E-Mail-Adresse, Kopieren-Button und LinkedIn-Link, auf cremefarbenen und puderblauen Flächen.',
+    'Contact page with an email address, a copy button and a LinkedIn link, on pale rose panels.':
+        'Kontaktseite mit E-Mail-Adresse, Kopieren-Button und LinkedIn-Link, auf hellrosa Flächen.',
     "Let's talk.": 'Lassen Sie uns sprechen.',
     "Whether it's a project, a research collaboration or a question about my work, I'd be glad to hear from you. Email is the quickest way to reach me.":
         'Ob Projekt, Forschungskooperation oder eine Frage zu meiner Arbeit: Ich freue mich, von Ihnen zu hören. Per E-Mail erreichen Sie mich am schnellsten.',

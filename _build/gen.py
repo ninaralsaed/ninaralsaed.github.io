@@ -14,15 +14,15 @@ HEAD = '''<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Yeseva+One&display=swap">
 <link rel="stylesheet" href="{up}css/site.css?v={CSSV}">
-<link rel="icon" type="image/png" sizes="32x32" href="{up}img/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="{up}img/icon-192.png">
-<link rel="apple-touch-icon" href="{up}img/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="{up}img/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="{up}img/icon-192.png?v=2">
+<link rel="apple-touch-icon" href="{up}img/apple-touch-icon.png?v=2">
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="{up}index.html">Ninar Alsaed</a>
   <nav class="nav" aria-label="Main">
-    <a href="{up}index.html"{cw}>Work</a>
+    <a href="{up}index.html"{cw}>Home</a>
     <a href="{up}about.html"{ca}>About</a>
     <a href="{up}contact.html"{cc}>Contact</a>
   </nav>
@@ -88,7 +88,7 @@ def page(p, prev, nxt):
     toc = ''.join(f'<a href="#{s[0]}">{s[1]}</a>' for s in p['stages'])
     body = ''.join(stage(s[0], i, total, s[1], s[2], s[3], s[4]) for i, s in enumerate(p['stages']))
     meta = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in p['meta'])
-    html = head(p['title'] + ' – Ninar Alsaed', p['search'], '../', 'w') + f'''
+    html = head(p['title'] + ' – Ninar Alsaed', p['search'], '../', '') + f'''
 <main>
   <section class="cs-hero wrap">
     <a class="back" href="../index.html#{p['section']}">← All work</a>
@@ -345,7 +345,7 @@ about = head('About – Ninar Alsaed', 'About page with a short biography of a D
 ''' + FOOT.format(up='').replace('<a href="index.html">All work</a>', '<a href="index.html">See my work</a>')
 open(os.path.join(root, 'about.html'), 'w').write(about)
 
-contact = head('Contact – Ninar Alsaed', 'Contact page with an email address, a copy button and a LinkedIn link, on cream and powder blue panels.', '', 'c') + '''
+contact = head('Contact – Ninar Alsaed', 'Contact page with an email address, a copy button and a LinkedIn link, on pale rose panels.', '', 'c') + '''
 <main class="band wrap">
   <div class="contact">
     <div>
