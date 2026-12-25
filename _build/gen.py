@@ -139,7 +139,7 @@ def dt_stages(ctx):
     ]
 
 projects = [
-    dict(file='digital-twin.html', section='design-thinking', title='Safe Motion VR', img='twin.svg?v=2',
+    dict(file='digital-twin.html', section='design-thinking', title='Safe Motion VR', img='twin.svg?v=3',
          alt='A VR headset beside a window showing a person and their dashed digital twin',
          search='Case study page for a VR trainer, a virtual reality safety training concept for retail workers, focused on the designer\'s own UX work: research approach, empathy map, personas, ideation, storyboard and user flow.',
          lede='VR safety training for retail workers, where an avatar shows a movement and a digital twin of you practises it.',
@@ -188,7 +188,7 @@ projects = [
              '''<p>The concept worked in the headset. Next: a practice mode, more environments and heart-rate alerts.</p>''',
              []),
          ]),
-    dict(file='night-pharmacy.html', section='design-thinking', title='Night pharmacy', img='pharmacy.svg?v=2',
+    dict(file='night-pharmacy.html', section='design-thinking', title='Night pharmacy', img='pharmacy.svg?v=3',
          alt='A robotic arm handing over a medicine box under a crescent moon',
          search='Case study page for a night pharmacy robot that dispenses medicine through a pass-through window, focused on the designer\'s own UX work: stakeholder map, empathy map, personas, problem statement and concept sketches.',
          lede='A robot that hands out medicine through a pass-through window at night, so one pharmacist isn\'t doing everything alone.',
@@ -239,7 +239,7 @@ projects = [
               ('Pharmacist check', 'Every order passes Creed once, in one step.', 'pharm-ui-check-en.png'),
               ('Handover', 'The screen points to the window where the box arrives.', 'pharm-ui-ready-en.png')]),
          ]),
-    dict(file='shelter.html', section='design-thinking', title='Shelter project', img='shelter.svg?v=2',
+    dict(file='shelter.html', section='design-thinking', title='Shelter project', img='shelter.svg?v=3',
          alt='Two small houses with a key and a heart',
          search='Case study page for a modular transitional shelter for homeless youth in Toronto, focused on the designer\'s own UX work: personas, problem statement, moodboard direction, sketches and a 3D-modelled, laser-cut prototype.',
          lede='A modular shelter for homeless youth in Toronto that gives residents privacy without isolating them.',
@@ -272,7 +272,7 @@ projects = [
              '''<p>Next: a buddy alert, more room types, and a pilot in two Toronto shelters.</p>''',
              []),
          ]),
-    dict(file='agentic-ai.html', section='research', title='Agentic AI at work', img='agentic.svg?v=2',
+    dict(file='agentic-ai.html', section='research', title='Agentic AI at work', img='agentic.svg?v=3',
          alt='Two chat bubbles beside a friendly robot face',
          search='Research page for a team exploratory study on how people adopt, describe and trust agentic AI, with the designer\'s own work: literature review, research questions, interviews, coding and theme refinement, plus findings with participant quotes.',
          lede='An interview study on how people adopt, describe and trust AI agents that act on their own.',
@@ -327,11 +327,11 @@ about = head('About – Ninar Alsaed', 'About page with a short biography of a D
       </div>
       <div class="kit">
         <section>
-          <h3>Design & research</h3>
+          <h2>Design & research</h2>
           <ul><li>Design thinking</li><li>User research and usability testing</li><li>Wireframing and prototyping</li><li>Design systems</li><li>Quantitative and qualitative analysis</li><li>Ethnographic methods</li></ul>
         </section>
         <section>
-          <h3>Making & building</h3>
+          <h2>Making & building</h2>
           <ul><li>Frontend development</li><li>XR and Unity prototyping</li><li>3D modelling and digital fabrication</li><li>Data science foundations</li></ul>
         </section>
       </div>

@@ -4,11 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Night pharmacy – Ninar Alsaed</title>
+<meta name="description" content="A robot that hands out medicine through a pass-through window at night, so one pharmacist isn&#x27;t doing everything alone.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Night pharmacy – Ninar Alsaed">
+<meta property="og:description" content="A robot that hands out medicine through a pass-through window at night, so one pharmacist isn&#x27;t doing everything alone.">
+<meta property="og:url" content="https://ninaralsaed.github.io/projects/night-pharmacy.html">
+<meta property="og:image" content="https://ninaralsaed.github.io/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Case study page for a night pharmacy robot that dispenses medicine through a pass-through window, focused on the designer's own UX work: stakeholder map, empathy map, personas, problem statement and concept sketches.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Yeseva+One&display=swap">
-<link rel="stylesheet" href="../css/site.css?v=af4d6bee">
+<link rel="stylesheet" href="../css/site.css?v=e877ee7c">
 <link rel="icon" type="image/png" sizes="32x32" href="../img/icon-rose-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../img/icon-rose-192.png">
 <link rel="apple-touch-icon" href="../img/icon-rose-180.png">
@@ -17,6 +27,7 @@
 <link rel="alternate" hreflang="de" href="https://ninaralsaed.github.io/de/projects/night-pharmacy.html">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="../index.html">Ninar Alsaed</a>
   <nav class="nav" aria-label="Main">
@@ -27,13 +38,13 @@
   <div class="langs" role="group" aria-label="Language"><a href="night-pharmacy.html" hreflang="en" lang="en" aria-label="English" aria-current="true">EN</a><a href="../de/projects/night-pharmacy.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a></div>
 </div></header>
 
-<main>
+<main id="main" tabindex="-1">
   <section class="cs-hero wrap">
     <a class="back" href="../index.html#design-thinking">← All work</a>
     <h1>Night pharmacy</h1>
     <p class="lede">A robot that hands out medicine through a pass-through window at night, so one pharmacist isn't doing everything alone.</p>
     <dl class="meta"><div><dt>Timeline</dt><dd>6 weeks</dd></div><div><dt>Methods</dt><dd>Stakeholder map, empathy map, personas, problem statement, sketching</dd></div></dl>
-    <div class="cover"><img src="../img/pharmacy.svg?v=2" alt="A robotic arm handing over a medicine box under a crescent moon"></div>
+    <div class="cover"><img src="../img/pharmacy.svg?v=3" alt="A robotic arm handing over a medicine box under a crescent moon" width="400" height="300"></div>
   </section>
 
   <nav class="toc" aria-label="Process stages"><div class="wrap"><a href="#overview">Overview</a><a href="#empathise">Empathise</a><a href="#define">Define</a><a href="#ideate">Ideate</a><a href="#prototype">Prototype</a><a href="#test">Test</a><a href="#screens">Concept</a></div></nav>
@@ -46,7 +57,7 @@
         <p class="q">What was the problem?</p>
         <p>At night, one pharmacist often runs the whole pharmacy. Our answer was a robot at the pass-through window that hands out the medicine.</p>
       </div>
-      <div class="slots"><figure class="shot"><img src="../img/pharm-demo.jpg" alt="The working prototype" loading="lazy"><figcaption><b>The working prototype.</b> </figcaption></figure></div>
+      <div class="slots"><figure class="shot"><img src="../img/pharm-demo.jpg" alt="The working prototype" loading="lazy" width="1280" height="720"><figcaption><b>The working prototype.</b> </figcaption></figure></div>
     </section>
     <section class="stage" id="empathise">
       <div>
@@ -91,8 +102,8 @@
         <p class="q">What did the ideas lead to?</p>
         <p>Creed needed fewer tasks, so the robot takes over dispensing. Phyllis needed an easy handover, so the box comes straight to her through the window. I sketched how the boxes are stored and picked up.</p>
       </div>
-      <div class="slots"><figure class="shot"><img src="../img/pharm-sketch-storage.jpg" alt="Storage concepts, by me" loading="lazy"><figcaption><b>Storage concepts, by me.</b> </figcaption></figure>
-        <figure class="shot"><img src="../img/pharm-sketch-handling.jpg" alt="Handling concepts, by me" loading="lazy"><figcaption><b>Handling concepts, by me.</b> </figcaption></figure></div>
+      <div class="slots"><figure class="shot"><img src="../img/pharm-sketch-storage.jpg" alt="Storage concepts, by me" loading="lazy" width="599" height="391"><figcaption><b>Storage concepts, by me.</b> </figcaption></figure>
+        <figure class="shot"><img src="../img/pharm-sketch-handling.jpg" alt="Handling concepts, by me" loading="lazy" width="647" height="429"><figcaption><b>Handling concepts, by me.</b> </figcaption></figure></div>
     </section>
     <section class="stage solo" id="prototype">
       <div>
@@ -120,10 +131,10 @@
         <p>A concept for that missing piece, built on the personas: <strong>one decision per screen</strong> and large touch targets for Phyllis, and a single approval step for Creed, so every order still passes through him. A button to talk to the pharmacist stays on every screen.</p><p><a href="../prototype/pharmacy/" target="_blank" rel="noopener">Try the clickable prototype</a></p>
       </div>
       <div class="slots"><ul class="chips flow"><li>Start</li><li>Prescription or not</li><li>Choose</li><li>Pay</li><li>Pharmacist check</li><li>Handover</li></ul>
-        <figure class="shot"><img src="../img/pharm-ui-type-en.png" alt="Prescription or not" loading="lazy"><figcaption><b>Prescription or not.</b> One question, two large buttons.</figcaption></figure>
-        <figure class="shot"><img src="../img/pharm-ui-rx-en.png" alt="Prescriptions ready" loading="lazy"><figcaption><b>Prescriptions ready.</b> Read from the e-card, so nothing needs typing.</figcaption></figure>
-        <figure class="shot"><img src="../img/pharm-ui-check-en.png" alt="Pharmacist check" loading="lazy"><figcaption><b>Pharmacist check.</b> Every order passes Creed once, in one step.</figcaption></figure>
-        <figure class="shot"><img src="../img/pharm-ui-ready-en.png" alt="Handover" loading="lazy"><figcaption><b>Handover.</b> The screen points to the window where the box arrives.</figcaption></figure></div>
+        <figure class="shot"><img src="../img/pharm-ui-type-en.png" alt="Prescription or not" loading="lazy" width="1024" height="768"><figcaption><b>Prescription or not.</b> One question, two large buttons.</figcaption></figure>
+        <figure class="shot"><img src="../img/pharm-ui-rx-en.png" alt="Prescriptions ready" loading="lazy" width="1024" height="768"><figcaption><b>Prescriptions ready.</b> Read from the e-card, so nothing needs typing.</figcaption></figure>
+        <figure class="shot"><img src="../img/pharm-ui-check-en.png" alt="Pharmacist check" loading="lazy" width="1024" height="768"><figcaption><b>Pharmacist check.</b> Every order passes Creed once, in one step.</figcaption></figure>
+        <figure class="shot"><img src="../img/pharm-ui-ready-en.png" alt="Handover" loading="lazy" width="1024" height="768"><figcaption><b>Handover.</b> The screen points to the window where the box arrives.</figcaption></figure></div>
     </section>
   </div>
 

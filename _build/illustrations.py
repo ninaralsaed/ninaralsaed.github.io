@@ -1,6 +1,6 @@
 import sys, os
 out = sys.argv[1]
-C,M,B,DB,P = '#f5efc6','#4d0e12','#a5bcd6','#5f7fa8','#e3a597'
+C,M,B,DB,P = '#f5efc6','#4d0e12','#a5bcd6','#4f6e96','#e3a597'
 DEFS = '''<defs>
 <filter id="cut" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="5"/></filter>
 <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="2" result="n"/><feColorMatrix in="n" values="0 0 0 0 .18  0 0 0 0 .03  0 0 0 0 .04  0 0 0 -1.6 .62" result="dark"/><feColorMatrix in="n" values="0 0 0 0 1  0 0 0 0 .98  0 0 0 0 .9  0 0 0 1.6 -.98" result="light"/><feComposite in="dark" in2="SourceGraphic" operator="in" result="d"/><feComposite in="light" in2="SourceGraphic" operator="in" result="l"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="d"/><feMergeNode in="l"/></feMerge></filter>

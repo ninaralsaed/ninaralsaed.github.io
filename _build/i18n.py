@@ -6,6 +6,7 @@ translation is listed at the end so nothing slips through.
 """
 import os, sys, re, html
 from html.parser import HTMLParser
+from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from de_strings import DE, KEEP
@@ -82,7 +83,7 @@ class Translate(HTMLParser):
 
     def handle_data(self, d):
         if self.raw:
-            d = d.replace("'Copied'", "'Kopiert'").replace("'Copy'", "'Kopieren'")
+            d = d.replace("'Select and copy'", "'Bitte markieren und kopieren'").replace("'Copied'", "'Kopiert'").replace("'Copy'", "'Kopieren'")
             self.out.append(d)
         else:
             self.out.append(html.escape(tr(d), quote=False))
@@ -117,15 +118,53 @@ def add_switch(doc, page, lang):
     return doc.replace('</head>', alts + '\n</head>', 1)
 
 
+def prepare(doc, page):
+    """Skip link, and width/height on images so text doesn't jump while they load."""
+    doc = re.sub(r'\n<meta property="og:[^>]*>|\n<meta name="twitter:card"[^>]*>', '', doc)
+    doc = re.sub(r'\n<a class="skip".*?</a>', '', doc)
+    doc = doc.replace('<body>', '<body>\n<a class="skip" href="#main">Skip to content</a>', 1)
+    doc = re.sub(r'<main(?![^>]*\bid=)', '<main id="main" tabindex="-1"', doc, count=1)
+
+    def dims(m):
+        t = re.sub(r' (width|height)="\d+"', '', m.group(0))
+        f = os.path.normpath(os.path.join(ROOT, os.path.dirname(page), re.search(r'src="([^"?]+)', t).group(1)))
+        if f.endswith('.svg'):
+            w, h = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', open(f, encoding='utf-8').read()).groups()
+        else:
+            w, h = Image.open(f).size
+        return t[:-1] + f' width="{w}" height="{h}">'
+    return re.sub(r'<img[^>]*>', dims, doc)
+
+
+def share_tags(doc, page, lang):
+    """Description and link preview, taken from the page's own title and first paragraph."""
+    doc = re.sub(r'\n<meta property="og:[^>]*>|\n<meta name="twitter:card"[^>]*>', '', doc)
+    own = re.search(r'<meta name="description" content="([^"]*)"', doc) if page == 'index.html' else None
+    if own:
+        desc = html.unescape(own.group(1))
+    else:
+        m = re.search(r'<p class="lede">(.*?)</p>', doc, re.S) or re.search(r'<main.*?<p[^>]*>(.*?)</p>', doc, re.S)
+        desc = html.unescape(re.sub(r'<[^>]+>', '', m.group(1))).strip()
+    e = lambda s: html.escape(s, quote=True)
+    title = html.unescape(re.search(r'<title>(.*?)</title>', doc).group(1))
+    url = SITE + ('de/' if lang == 'de' else '') + ('' if page == 'index.html' else page)
+    tags = '' if own else f'\n<meta name="description" content="{e(desc)}">'
+    for k, v in [('type', 'website'), ('title', title), ('description', desc), ('url', url),
+                 ('image', SITE + 'img/share.png'), ('image:width', '1200'), ('image:height', '630'),
+                 ('locale', 'de_DE' if lang == 'de' else 'en_GB')]:
+        tags += f'\n<meta property="og:{k}" content="{e(v)}">'
+    return doc.replace('</title>', '</title>' + tags + '\n<meta name="twitter:card" content="summary_large_image">', 1)
+
+
 for page in PAGES:
     src = os.path.join(ROOT, page)
-    en = add_switch(open(src, encoding='utf-8').read(), page, 'en')
-    open(src, 'w', encoding='utf-8').write(en)
+    en = add_switch(prepare(open(src, encoding='utf-8').read(), page), page, 'en')
+    open(src, 'w', encoding='utf-8').write(share_tags(en, page, 'en'))
 
     p = Translate()
     p.feed(en)
     p.close()
-    de = add_switch(''.join(p.out), page, 'de')
+    de = share_tags(add_switch(''.join(p.out), page, 'de'), page, 'de')
     out = os.path.join(ROOT, 'de', page)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, 'w', encoding='utf-8').write(de)

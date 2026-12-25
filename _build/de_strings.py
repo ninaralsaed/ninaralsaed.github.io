@@ -358,6 +358,8 @@ DE = {
 }
 
 # Text that stays the same in German (names, addresses, sources).
+DE['Skip to content'] = 'Zum Inhalt springen'
+
 KEEP = {
     'Ninar Alsaed', 'Safe Motion VR', 'ninaralsayed03@gmail.com', 'LinkedIn', 'Portfolio (PDF)', '© 2026 Ninar Alsaed',
     'IT:U Interdisciplinary Transformation University Austria', 'in/ninar-alsaed', 'Safe Motion VR – Ninar Alsaed',

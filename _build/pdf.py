@@ -34,6 +34,7 @@ def clean(html):
     while 'src="../' in html or 'href="../' in html:
         html = html.replace('src="../', 'src="').replace('href="../', 'href="')
     html = html.replace(' loading="lazy"', '')
+    html = re.sub(r'(<img[^>]*?) width="\d+" height="\d+"', r'\1', html)
     html = re.sub(r'<details class="more-art">.*?</details>', '', html, flags=re.S)
     html = re.sub(r'<a class="back"[^>]*>.*?</a>', '', html, flags=re.S)
     return html
@@ -53,8 +54,8 @@ about_inner = about_inner[:about_inner.rindex('</main>')]
 css_v = re.search(r'css/site\.css\?v=([a-f0-9]+)', read('about.html')).group(1)
 
 cards = ''.join(
-    f'<div class="pc" style="--r:{r}deg;--c:{c}"><img src="img/{img}.svg?v=2" alt=""></div>'
-    for img, r, c in [('twin', -7, '#a5bcd6'), ('pharmacy', -2, '#4d0e12'), ('shelter', 4, '#e3a597'), ('agentic', 8, '#5f7fa8')])
+    f'<div class="pc" style="--r:{r}deg;--c:{c}"><img src="img/{img}.svg?v=3" alt=""></div>'
+    for img, r, c in [('twin', -7, '#a5bcd6'), ('pharmacy', -2, '#4d0e12'), ('shelter', 4, '#e3a597'), ('agentic', 8, '#4f6e96')])
 
 contents = ''.join(f'<li><span>{i:02d}</span>{t}</li>' for i, (_, t) in enumerate(PROJECTS, 1))
 
@@ -146,7 +147,7 @@ body { overflow: visible; }
 .cv-top { display: flex; justify-content: space-between; font: 500 11px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--soft); border-bottom: 1px solid var(--line); padding-bottom: 10px; }
 .cv-main { flex: 1; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 10mm; }
 .cv-name { font-size: 118px; line-height: .92; color: var(--ink); }
-.cv-line { font-family: var(--serif); font-size: 34px; line-height: 1.05; color: #5f7fa8; margin: 22px 0 0; }
+.cv-line { font-family: var(--serif); font-size: 34px; line-height: 1.05; color: #4f6e96; margin: 22px 0 0; }
 .cv-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; padding: 6mm; }
 .pc { aspect-ratio: 1; border-radius: 18px; background: var(--c); transform: rotate(var(--r)); overflow: hidden; display: flex; align-items: center; }
 .pc img { width: 100%; display: block; }
@@ -219,7 +220,7 @@ if '--html-only' not in sys.argv:
                        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
         Image.open(png).convert('RGB').save(os.path.join(RAST, name + '.jpg'), quality=86, optimize=True)
         os.remove(png)
-doc = re.sub(r'img/(twin|pharmacy|shelter|agentic)\.svg\?v=2', r'_print_img/\1.jpg', doc)
+doc = re.sub(r'img/(twin|pharmacy|shelter|agentic)\.svg\?v=3', r'_print_img/\1.jpg', doc)
 
 src = os.path.join(ROOT, '_print.html')
 open(src, 'w', encoding='utf-8').write(doc)
