@@ -14,9 +14,9 @@ HEAD = '''<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Yeseva+One&display=swap">
 <link rel="stylesheet" href="{up}css/site.css?v={CSSV}">
-<link rel="icon" type="image/png" sizes="32x32" href="{up}img/favicon-32.png?v=2">
-<link rel="icon" type="image/png" sizes="192x192" href="{up}img/icon-192.png?v=2">
-<link rel="apple-touch-icon" href="{up}img/apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="{up}img/icon-rose-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="{up}img/icon-rose-192.png">
+<link rel="apple-touch-icon" href="{up}img/icon-rose-180.png">
 </head>
 <body>
 <header class="top"><div class="wrap">
