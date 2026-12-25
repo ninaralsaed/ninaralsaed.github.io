@@ -40,7 +40,7 @@ FOOT = '''
   </div>
   <div class="fine"><span>© 2026 Ninar Alsaed</span></div>
 </div></footer>
-<script src="{up}js/site.js" defer></script>
+<script src="{up}js/site.js?v=2" defer></script>
 </body>
 </html>
 '''

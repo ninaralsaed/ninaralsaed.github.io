@@ -1,6 +1,36 @@
 (() => {
   const de = document.documentElement.lang === 'de';
 
+  // Menu: one underline that glides to the link you point at, then returns to the current page.
+  const nav = document.querySelector('.nav');
+  if (nav) {
+    const line = document.createElement('span');
+    line.className = 'nav-line';
+    nav.append(line);
+    nav.classList.add('glide');
+    const current = nav.querySelector('[aria-current=page]');
+    let target = current;
+    const place = (a, animate = true) => {
+      target = a;
+      if (!a) { line.classList.remove('on'); return; }
+      // Coming from nothing: appear in place instead of flying in.
+      if (!animate || !line.classList.contains('on')) line.classList.remove('move');
+      line.style.width = a.offsetWidth + 'px';
+      line.style.transform = `translate(${a.offsetLeft}px, ${a.offsetTop + a.offsetHeight - 7}px)`;
+      line.offsetWidth;
+      line.classList.add('move', 'on');
+    };
+    place(current, false);
+    if (matchMedia('(hover: hover)').matches) {
+      nav.querySelectorAll('a').forEach(a => a.addEventListener('pointerenter', () => place(a)));
+      nav.addEventListener('pointerleave', () => place(current));
+    }
+    nav.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) place(e.target); });
+    nav.addEventListener('focusout', e => { if (!nav.contains(e.relatedTarget)) place(current); });
+    addEventListener('resize', () => place(target, false));
+    if (document.fonts) document.fonts.ready.then(() => place(target, false));
+  }
+
   // Switching language keeps you at the same section.
   document.querySelectorAll('.langs a:not([aria-current])').forEach(a => a.addEventListener('click', () => {
     let id = '';
